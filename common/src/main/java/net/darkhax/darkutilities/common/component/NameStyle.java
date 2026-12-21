@@ -10,7 +10,9 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.ColorCollection;
 
 import java.util.Optional;
 
@@ -21,6 +23,10 @@ public record NameStyle(Identifier fontID, Optional<DyeColor> color) {
             Identifier.CODEC.fieldOf("font").forGetter(NameStyle::fontID),
             DyeColor.CODEC.optionalFieldOf("color").forGetter(NameStyle::color)
     ).apply(instance, NameStyle::new));
+
+    // These are based on the values in AbstractSignRenderer
+    public static final ColorCollection<Integer> BRIGHT_TEXT_COLORS = new ColorCollection<>(-1, -38881, -65281, -6635315, -256, -4194560, -38476, -8355712, -2894893, -16711681, -6283024, -16776961, -7650029, -16711936, -65536, -16777216);
+
     public static final StreamCodec<RegistryFriendlyByteBuf, NameStyle> STREAM = StreamCodec.of(
             (buf, val) -> {
                 buf.writeIdentifier(val.fontID);
@@ -32,6 +38,7 @@ public record NameStyle(Identifier fontID, Optional<DyeColor> color) {
                 return new NameStyle(font, color);
             }
     );
+
     public FontDescription description() {
         return new FontDescription.Resource(this.fontID);
     }

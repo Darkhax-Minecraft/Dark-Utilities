@@ -36,7 +36,7 @@ public class Filters {
     public static final Predicate<Entity> GOLEM = e -> e instanceof AbstractGolem;
     public static final Predicate<Entity> WATER = e -> e instanceof WaterAnimal || e.is(EntityTypeTags.AQUATIC) || e instanceof Drowned || e instanceof Frog;
     public static final Predicate<Entity> NAMED = Entity::hasCustomName;
-    public static final Predicate<Entity> FREEZE_IMMUNE = tagFilter(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES);
+    public static final Predicate<Entity> FREEZE_IMMUNE = tagFilter(EntityTypeTags.IMMUNE_TO_FREEZING);
     public static final Predicate<Entity> EQUIPMENT = hasEquipment();
     public static final Predicate<Entity> PASSENGER = e -> e.isPassenger() || !e.getPassengers().isEmpty();
 

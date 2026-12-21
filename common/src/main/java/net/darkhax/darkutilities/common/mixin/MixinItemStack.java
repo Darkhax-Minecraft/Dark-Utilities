@@ -50,7 +50,8 @@ public abstract class MixinItemStack {
             name.withStyle(style -> {
                 style = style.withFont(nameStyle.description());
                 if (nameStyle.color().isPresent()) {
-                    style = style.withColor(nameStyle.color().get().getTextColor());
+                    final int color = NameStyle.BRIGHT_TEXT_COLORS.pick(nameStyle.color().get());
+                    style = style.withColor(color);
                 }
                 return style;
             });

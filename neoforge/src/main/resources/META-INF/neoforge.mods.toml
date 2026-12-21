@@ -4,9 +4,9 @@ issueTrackerURL = "https://github.com/Darkhax-Minecraft/Dark-Utilities/issues"
 
 [[mods]]
 modId = "darkutils"
-version = "26.3.0.0"
+version = "26.4.1.0"
 displayName = "DarkUtilities"
-updateJSONURL = "https://updates.blamejared.com/get?n=darkutils&gv=26.3&ml=neoforge"
+updateJSONURL = "https://updates.blamejared.com/get?n=darkutils&gv=26.4.1&ml=neoforge"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/dark-utilities"
 iconFile = "logo_darkutils.png"
 credits = "This project is made possible with Patreon support from players like you. Thank you! lothrazar, techsquirrel, Tobias Ward, noobanidus"
@@ -22,14 +22,14 @@ config = "darkutils.neoforge.mixins.json"
 [[dependencies.darkutils]]
 modId = "minecraft"
 type = "required"
-versionRange = "26.3"
+versionRange = "26.4"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.darkutils]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.16-beta,)"
+versionRange = "[26.4.0.4-beta,)"
 ordering = "NONE"
 side = "BOTH"
 

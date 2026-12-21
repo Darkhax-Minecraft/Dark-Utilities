@@ -18,10 +18,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.*;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -44,7 +47,7 @@ public class BlockFlatTile extends Block implements SimpleWaterloggedBlock {
 
     public static final BooleanProperty HIDDEN = BooleanProperty.create("hidden");
     public static final BooleanProperty LOCKED = BooleanProperty.create("locked");
-    public static final UnaryOperator<BlockBehaviour.Properties> PROPERTIES = p -> p.mapColor(MapColor.DEEPSLATE).strength(2f, 10f).noCollision().sound(SoundType.DEEPSLATE_TILES);
+    public static final UnaryOperator<BlockBehaviour.Properties> PROPERTIES = p -> p.mapColor(MapColor.DEEPSLATE).strength(2f, 10f).noCollision().sound(BlockSoundSets.DEEPSLATE_TILES);
     public static final VoxelShape BOUNDS = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 1.0D, 16.0D);
 
     private final CollisionEffect collisionEffect;
@@ -118,7 +121,7 @@ public class BlockFlatTile extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
